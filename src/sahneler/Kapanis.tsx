@@ -17,7 +17,6 @@ export const KapanisSahnesi: React.FC<{sahne: Sahne}> = ({sahne}) => {
           <div style={{fontWeight: 500, fontSize: 46, marginTop: 14, color: '#8fc4dd'}}>{marka.instagram}</div>
         </div>
       </div>
-      <div style={{position: 'absolute', left: SOL, top: 1470, fontFamily: BASLIK, fontSize: 32, color: '#8fc4dd'}}>Seslendirme yapay zekâ ile üretildi.</div>
     </>
   );
 };
