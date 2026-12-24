@@ -1,6 +1,6 @@
 {
   "id": "0-1-arti-0-2-neden",
-  "konu": "Temel kavramlar",
+  "konu": "Programlama temelleri",
   "soyleyis": {
     "0.1": "sıfır nokta bir",
     "0.2": "sıfır nokta iki",
@@ -35,11 +35,11 @@
         { "baslik": "İkilik düzen", "maddeler": ["0.1 = 0.000110011...", "Basamaklar yine bitmez"] }
       ],
       "satirlar": [
-        { "metin": "Bir bölü üçü ondalıklı sayı olarak yazmayı dene.", "eylemler": [{ "tip": "goster", "taraf": 0, "madde": 0, "kelime": "üçü" }] },
+        { "metin": "Bir bölü üçü ondalıklı yazmayı dene.", "eylemler": [{ "tip": "goster", "taraf": 0, "madde": 0, "kelime": "üçü" }] },
         { "metin": "Üçler bitmez, bir yerde kesersin.", "eylemler": [{ "tip": "goster", "taraf": 0, "madde": 1, "kelime": "bitmez" }] },
         { "metin": "Bilgisayar sayıları ikilik düzende tutar.", "eylemler": [{ "tip": "vurgu", "taraf": 1, "kelime": "ikilik" }] },
-        { "metin": "Bu düzende 0.1 yazarken de basamaklar hiç bitmez.", "eylemler": [
-          { "tip": "goster", "taraf": 1, "madde": 0, "kelime": "0.1" },
+        { "metin": "Orada da 0.1'in basamakları bitmez.", "eylemler": [
+          { "tip": "goster", "taraf": 1, "madde": 0, "kelime": "0.1'in" },
           { "tip": "goster", "taraf": 1, "madde": 1, "kelime": "bitmez" }] }
       ]
     },
@@ -49,9 +49,8 @@
       "metin": "0.1",
       "not": "bellekte yaklaşık değeri durur",
       "satirlar": [
-        { "metin": "Bellekte yer sınırlı, o yüzden yakın bir değer saklanır.", "eylemler": [{ "tip": "degis", "metin": "≈ 0.1", "not": "sayı bir yerde kesilip yuvarlanır", "kelime": "yakın" }] },
-        { "metin": "Aradaki küçük farka yuvarlama hatası denir.", "eylemler": [{ "tip": "degis", "metin": "küçük fark", "not": "yuvarlama hatası", "baslik": "Yuvarlama hatası", "kelime": "farka" }] },
-        { "metin": "Toplarken bu farklar sonuca da yansır." }
+        { "metin": "Bellek sınırlı, o yüzden yakın bir değer saklanır.", "eylemler": [{ "tip": "degis", "metin": "≈ 0.1", "not": "sayı bir yerde kesilip yuvarlanır", "kelime": "yakın" }] },
+        { "metin": "Aradaki fark toplama da yansır, buna yuvarlama hatası denir.", "eylemler": [{ "tip": "degis", "metin": "küçük fark", "not": "yuvarlama hatası", "baslik": "Yuvarlama hatası", "kelime": "yuvarlama" }] }
       ]
     },
     {
@@ -60,7 +59,7 @@
       "kod": ["from math import isclose", "toplam = 0.1 + 0.2", "print(isclose(toplam, 0.3))"],
       "satirlar": [
         { "metin": "Ondalıklıları çift eşittirle karşılaştırma.", "eylemler": [{ "tip": "satir", "no": 2, "kelime": "Ondalıklıları" }] },
-        { "metin": "Onun yerine isclose ile yeterince yakın mı diye bak.", "eylemler": [{ "tip": "satir", "no": 3, "cikti": "True", "kelime": "isclose" }] }
+        { "metin": "Onun yerine isclose ile yakın mı diye bak.", "eylemler": [{ "tip": "satir", "no": 3, "cikti": "True", "kelime": "isclose" }] }
       ]
     },
     {

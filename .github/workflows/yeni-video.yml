@@ -5,6 +5,10 @@ on:
       konu:
         description: Konu numarası (boş bırakırsan sıradaki konu)
         required: false
+      metni_koru:
+        description: Senaryo dosyası hazır, yeniden yazdırma
+        type: boolean
+        default: false
 permissions:
   contents: write
   issues: write
@@ -31,6 +35,7 @@ jobs:
           KONU: ${{ inputs.konu }}
         run: echo "ID=$(python araclar/sira.py sec "$KONU")" >> "$GITHUB_ENV"
       - name: Metni Claude yazsın
+        if: ${{ !inputs.metni_koru }}
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: bash araclar/yaz.sh "$ID"
@@ -39,11 +44,13 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GH_TOKEN: ${{ github.token }}
         run: bash araclar/hazirla.sh "$ID"
-      - name: İnceleme kaydı aç
+      - name: İnceleme kaydı aç (varsa eskisine ekle)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh label create inceleme --color 54a3c7 --description "Onay bekleyen video" --force
           python araclar/bildirim.py "$ID" "$VIDEO" > /tmp/kayit.md
           printf '\n<!-- konu:%s -->\n' "$ID" >> /tmp/kayit.md
+          eski="$(gh issue list --label inceleme --state open --json number,body -q ".[] | select(.body | contains(\"konu:$ID \")) | .number" | head -1)"
+          if [ -n "$eski" ]; then gh issue comment "$eski" --body-file /tmp/kayit.md; exit 0; fi
           gh issue create --title "Onay bekliyor: $(python araclar/sira.py baslik "$ID")" --body-file /tmp/kayit.md --label inceleme --assignee "$GITHUB_REPOSITORY_OWNER"

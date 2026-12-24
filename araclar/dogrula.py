@@ -226,6 +226,14 @@ def main(kimlik):
             if not re.fullmatch(r"\w+", e):
                 H("etiketler", f"yalnızca harf ve rakam, # işaretsiz: {e}")
     harf = cumle = 0
+    soz = {**json.loads((KOK / "araclar/soyleyis.json").read_text()), **sen.get("soyleyis", {})}
+    soz = {a.lower(): b for a, b in soz.items()}
+
+    def okunus(k):                               # süre, yazılışa değil okunuşa bağlı
+        k = k.strip(".,:;!?")
+        kok, _, ek = k.partition("'")
+        return soz.get(k.lower()) or (soz[kok.lower()] + ek if kok.lower() in soz else k)
+
     for i, s in enumerate(ss):
         y = f"sahne {i + 1} ({s.get('tip')})"
         if s.get("tip") not in EYLEM:
@@ -238,7 +246,7 @@ def main(kimlik):
                 H(y, f"konuşma metninde işaret kullanma, okunuşu yaz: {m}")
             if m and m[-1] not in ".?!:":
                 H(y, f"cümle noktalama ile bitmeli: {m}")
-            harf += len(m); cumle += len(CUMLE.findall(m))
+            harf += len(" ".join(map(okunus, m.split()))) + sum(m.count(c) for c in ".,:;!?"); cumle += len(CUMLE.findall(m))
             ks = [k.strip(".,:;!?") for k in m.split()]
             for e in r.get("eylemler", []):
                 if "kelime" in e and e["kelime"] not in ks:
@@ -253,9 +261,9 @@ def main(kimlik):
             sahne_denetle(y, s)
         except (TypeError, KeyError, AttributeError, IndexError) as h:
             H(y, f"alanların biçimi hatalı ({h!r})")
-    sure = harf / 19 + 0.5 * cumle + 0.55 * len(ss) + 2.5
-    if not 31 <= sure <= 44:
-        H("süre", f"tahmini {sure:.0f} sn; 31-44 arası olmalı ({harf} karakter, {cumle} cümle). {'Kısalt' if sure > 44 else 'Uzat'}.")
+    sure = harf / 17.5 + 0.5 * cumle + 0.55 * len(ss) + 2.5
+    if not 31 <= sure <= 43.5:
+        H("süre", f"tahmini {sure:.0f} sn; 31-43 arası olmalı ({harf} karakter, {cumle} cümle). {'Kısalt' if sure > 43.5 else 'Uzat'}.")
     if hata:
         print("\n".join("HATA " + h for h in hata))
         sys.exit(1)

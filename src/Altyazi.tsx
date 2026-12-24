@@ -1,18 +1,20 @@
 import {useCurrentFrame} from 'remotion';
 import {BASLIK, GEN, R, SOL, type Kelime} from './tema';
 
-// Satırı en çok iki satıra sığan öbeklere böler; bölmek gerekirse önce noktalamada keser.
-const obekle = (satir: Kelime[]) => {
-  const c: Kelime[][] = [];
-  let o: Kelime[] = [];
-  const uz = (a: Kelime[]) => a.map((k) => k.t).join(' ').length;
-  satir.forEach((k, i) => {
-    o.push(k);
-    const kalan = satir.slice(i + 1);
-    if (!kalan.length || /[.!?]$/.test(k.t) || (/[,:]$/.test(k.t) && uz(satir) > 44 && uz(o) > 11) || uz([...o, kalan[0]]) > 44) { c.push(o); o = []; }
-  });
-  if (o.length) c.push(o);
-  return c;
+const uz = (a: Kelime[]) => a.map((k) => k.t).join(' ').length;
+
+// Satırı en çok iki satıra sığan öbeklere böler: önce cümle sonunda, gerekirse virgülde ya da ortaya en yakın yerde.
+const obekle = (satir: Kelime[]): Kelime[][] => {
+  const cumle = satir.findIndex((k, i) => /[.!?]$/.test(k.t) && i < satir.length - 1);
+  if (cumle >= 0) return [...obekle(satir.slice(0, cumle + 1)), ...obekle(satir.slice(cumle + 1))];
+  if (uz(satir) <= 44 || satir.length < 2) return [satir];
+  const top = uz(satir);
+  let en = 1, puan = Infinity;
+  for (let i = 1; i < satir.length; i++) {
+    const p = Math.abs(uz(satir.slice(0, i)) - top / 2) - (/[,:;]$/.test(satir[i - 1].t) ? 12 : 0);
+    if (p < puan) { puan = p; en = i; }
+  }
+  return [...obekle(satir.slice(0, en)), ...obekle(satir.slice(en))];
 };
 
 export const Altyazi: React.FC<{satirlar: Kelime[][]}> = ({satirlar}) => {

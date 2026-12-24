@@ -10,7 +10,7 @@
 - Abartma, klişe kullanma: "devrim", "sihirli", "işte bu kadar", "X değil, Y" kalıbı yok. Emoji yok.
 - Her bilgi doğru olmalı. Basitleştirebilirsin ama yanlışlaştırma. Emin olmadığın sayı, tarih, isim yazma. Kod gerçekten çalışmalı ve gösterilen çıktı birebir doğru olmalı.
 - Güvenlik konularında yalnızca korunmayı anlat; saldırıyı uygulanabilir ayrıntıyla verme. Gerçek kişi, şirket ya da öğrenci hedef alma.
-- Toplam 420-560 karakter konuşma, 10-15 cümle. Bu yaklaşık 38 saniye eder.
+- Toplam 420-520 karakter konuşma, 10-14 cümle. Bu yaklaşık 40 saniye eder. Süre okunuşa göre hesaplanır: "0.1" üç karakter değil, "sıfır nokta bir" sayılır.
 
 ## Konuşma metni ve ses
 - `metin` hem okunur hem altyazı olur. Sembol yazma; "eşittir", "artı" gibi yazıyla yaz.

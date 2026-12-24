@@ -1,7 +1,7 @@
 import {interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {BASLIK, GEN, KOYU, MONO, R, SOL, type Sahne} from '../tema';
 
-const RENK = (p: string) => (/^["']/.test(p) ? '#8fd3f0' : /^(def|return|if|else|for|while|in|import|class|True|False|None|const|let|var|function|SELECT|FROM|WHERE|JOIN|ON|DELETE|INSERT|INTO|VALUES|UPDATE|SET|public|private|new|void|int|string)$/.test(p) ? '#a9b8f5' : /^(print|append|pop|len|range)$/.test(p) ? R.vurgu : R.yazi);
+const RENK = (p: string) => (/^["']/.test(p) ? '#8fd3f0' : /^(from|def|return|if|else|for|while|in|import|class|True|False|None|const|let|var|function|SELECT|FROM|WHERE|JOIN|ON|DELETE|INSERT|INTO|VALUES|UPDATE|SET|public|private|new|void|int|string)$/.test(p) ? '#a9b8f5' : /^(print|append|pop|len|range)$/.test(p) ? R.vurgu : R.yazi);
 const boya = (s: string) => (s.match(/"[^"]*"|'[^']*'|\w+|\s+|[^\w\s]/g) ?? []).map((p, i) => <span key={i} style={{color: RENK(p)}}>{p}</span>);
 
 const SATIR = 70, UST = 480;
