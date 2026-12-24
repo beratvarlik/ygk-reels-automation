@@ -1,6 +1,6 @@
 # Kulüp Reels
 
-ÇOMÜ Yazılım Geliştirme Kulübü için eğitici Reels üretir. Senaryo JSON olarak yazılır; seslendirme, altyazı, animasyon ve müzik otomatik eklenir.
+ÇOMÜ Yazılım Geliştirme Kulübü için eğitici Reels üretir. Senaryo JSON olarak yazılır; seslendirme, altyazı, animasyon ve animasyon sesleri otomatik eklenir. Fon müziği kapalıdır (`araclar/seslendir.py` içinde `MUZIK`).
 
 ## Kurulum (bir kez)
 1. https://aistudio.google.com/apikey adresinden ücretsiz bir Gemini API anahtarı al.

@@ -8,6 +8,7 @@ from muzik import SR, muzik, efekt
 
 KOK = Path(__file__).resolve().parent.parent
 FPS = 30
+MUZIK = 0            # fon müziği seviyesi: 0 kapalı, 0.15 hafif
 SES = "Charon"       # Gemini ses adı; --ses ile değiştirilebilir
 BAS, SON = 0.30, 0.40     # sahne başı / sonu boşluk (sn)
 ARA = 0.16           # satır arası
@@ -144,7 +145,7 @@ def main(kimlik, no=SES):
     # konuşurken müziği kıs
     zarf = np.convolve(np.abs(ko[::100]), np.ones(180) / 180, "same")
     kis = np.interp(np.arange(n), np.arange(len(zarf)) * 100, 1 - 0.5 * np.minimum(1, zarf / 0.04))
-    kar = ko * 0.8 + muzik(t) * 0.15 * kis
+    kar = ko * 0.8 + (muzik(t) * MUZIK * kis if MUZIK else 0)
     for t0, ad in efektler:
         e = efekt(ad)
         if e is not None:
