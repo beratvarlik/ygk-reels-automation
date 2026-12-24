@@ -1,0 +1,72 @@
+name: Onay
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: write
+  issues: write
+concurrency: icerik
+jobs:
+  isle:
+    # Repo herkese açık: yalnızca repo sahibinin, bizim açtığımız kayıttaki yorumu işlenir.
+    if: >-
+      !github.event.issue.pull_request && github.event.issue.state == 'open' &&
+      github.event.comment.user.login == github.repository_owner &&
+      github.event.issue.user.login == 'github-actions[bot]' &&
+      contains(github.event.issue.labels.*.name, 'inceleme')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      KAYIT: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Komutu oku
+        id: komut
+        env:
+          YORUM: ${{ github.event.comment.body }}
+          GOVDE: ${{ github.event.issue.body }}
+        run: python3 araclar/komut.py
+      - name: Onayla ya da reddet
+        if: steps.komut.outputs.islem == 'onay' || steps.komut.outputs.islem == 'ret'
+        env:
+          ISLEM: ${{ steps.komut.outputs.islem }}
+        run: |
+          if [ "$ISLEM" = onay ]; then durum=onayli; mesaj="Onaylandı, yayın sırasına eklendi."; else durum=reddedildi; mesaj="Bu konu atlandı, yayınlanmayacak."; fi
+          python3 araclar/sira.py durum "$ID" "$durum"
+          bash araclar/kaydet.sh "Konu $durum: $ID"
+          gh issue comment "$KAYIT" --body "$mesaj"
+          gh issue close "$KAYIT"
+      - if: steps.komut.outputs.islem == 'duzelt'
+        uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - if: steps.komut.outputs.islem == 'duzelt'
+        uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - if: steps.komut.outputs.islem == 'duzelt'
+        name: Araçları kur
+        run: |
+          npm ci
+          npm install -g @anthropic-ai/claude-code@2.1.358
+          pip install -r araclar/requirements.txt
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          npx remotion browser ensure
+      - name: Metni düzelttir
+        if: steps.komut.outputs.islem == 'duzelt'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          DUZELTME="$(cat /tmp/duzeltme.txt)" bash araclar/yaz.sh "$ID"
+      - name: Videoyu yeniden üret
+        if: steps.komut.outputs.islem == 'duzelt'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: bash araclar/hazirla.sh "$ID"
+      - name: Yeni videoyu bildir
+        if: steps.komut.outputs.islem == 'duzelt'
+        run: |
+          python araclar/bildirim.py "$ID" "$VIDEO" > /tmp/yorum.md
+          gh issue comment "$KAYIT" --body-file /tmp/yorum.md
+      - name: Hata olduysa haber ver
+        if: failure()
+        run: gh issue comment "$KAYIT" --body "Bir sorun çıktı, işlem tamamlanamadı. Ayrıntı https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

@@ -1,8 +1,7 @@
 import {Easing, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
-import {BASLIK, GEN, KOYU, MONO, R, SOL, type Eylem, type Sahne} from '../tema';
+import {BASLIK, DOLGU, GEN, KOYU, MONO, R, SOL, type Eylem, type Sahne} from '../tema';
 
 const H = 164, ARA = 14, KUTU = 590, TABAN = 1220;
-const DOLGU = [R.orta, '#4688b2', R.vurgu];
 type Blok = {etiket: string; yer: number; girdi: number; cikti?: number};
 
 const bloklar = (eylemler: Eylem[]) => {

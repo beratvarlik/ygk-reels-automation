@@ -16,11 +16,12 @@ VIRGUL = 0.14        # virgüllerdeki duraksamaya eklenen süre (sn)
 TEMPO = 0.95         # konuşma hızı: 1 özgün, küçüldükçe yavaşlar
 KAPANIS = 1.5        # son sahnede fazladan bekleme
 EFEKT_GECIKME = {"push": 0.23}   # blok yere değdiğinde duyulsun
+EFEKT = {"ekle": "push", "cikar": "pop", "mesaj": "pop", "goster": "bas", "degis": "bas", "sil": "salla", "ele": "bas"}   # eylem -> ses
 
 SOZLUK = json.loads((KOK / "araclar/soyleyis.json").read_text())
 
 
-CUMLE = re.compile(r"[^.!?]+[.!?]+|[^.!?]+$")
+CUMLE = re.compile(r"(?:[^.!?]|[.!?](?=\S))+[.!?]*")   # 0.1 gibi sayıların noktası cümle bitirmez
 
 
 class Konusmaci:
@@ -123,6 +124,7 @@ def satir_seslendir(ses, metin):
 
 def main(kimlik, no=SES):
     sen = json.loads((KOK / f"senaryolar/{kimlik}.json").read_text())
+    SOZLUK.update({kucult(a): b for a, b in sen.get("soyleyis", {}).items()})
     ses = Konusmaci(no, [r["metin"] for sh in sen["sahneler"] for r in sh["satirlar"]])
     sr = ses.sr
     t, konusma, efektler, sahneler = 0.0, [], [], []
@@ -142,7 +144,8 @@ def main(kimlik, no=SES):
                     an = t + bul[0]["bas"]
                 kare = round((an - bas) * FPS)
                 eylemler.append({**{k: v for k, v in e.items() if k != "kelime"}, "kare": kare})
-                efektler.append((an + EFEKT_GECIKME.get(e["tip"], 0), e["tip"]))
+                ad = EFEKT.get(e["tip"], e["tip"])
+                efektler.append((an + EFEKT_GECIKME.get(ad, 0), ad))
             satirlar.append([{"t": k["t"], "bas": round((t - bas + k["bas"]) * FPS), "son": round((t - bas + k["son"]) * FPS)} for k in ks])
             t += sure + ARA
         t += SON - ARA + (KAPANIS if si == len(sen["sahneler"]) - 1 else 0)

@@ -7,8 +7,17 @@ import {BaslikSahnesi} from './sahneler/Baslik';
 import {StackSahnesi} from './sahneler/Stack';
 import {KodSahnesi} from './sahneler/Kod';
 import {KapanisSahnesi} from './sahneler/Kapanis';
+import {DiziSahnesi} from './sahneler/Dizi';
+import {AgacSahnesi} from './sahneler/Agac';
+import {TabloSahnesi} from './sahneler/Tablo';
+import {AkisSahnesi} from './sahneler/Akis';
+import {KarsilastirSahnesi} from './sahneler/Karsilastir';
+import {BuyukSahnesi} from './sahneler/Buyuk';
 
-const SAHNELER = {baslik: BaslikSahnesi, stack: StackSahnesi, kod: KodSahnesi, kapanis: KapanisSahnesi};
+const SAHNELER: Record<string, React.FC<{sahne: Sahne}>> = {
+  baslik: BaslikSahnesi, stack: StackSahnesi, kod: KodSahnesi, kapanis: KapanisSahnesi, dizi: DiziSahnesi,
+  agac: AgacSahnesi, tablo: TabloSahnesi, akis: AkisSahnesi, karsilastir: KarsilastirSahnesi, buyuk: BuyukSahnesi,
+};
 
 const Gecis: React.FC<{sahne: Sahne; ilk: boolean; son: boolean; children: React.ReactNode}> = ({sahne, ilk, son, children}) => {
   const k = useCurrentFrame();
@@ -33,7 +42,7 @@ export const Reel: React.FC<{id: string; video: Video | null}> = ({video}) => {
   if (!video) return null;
   const n = video.sahneler.length;
   return (
-    <AbsoluteFill style={{background: KOYU}}>
+    <AbsoluteFill style={{background: KOYU, fontVariantLigatures: 'none'}}>
       <Zemin video={video} />
       {video.sahneler.map((s, i) => {
         const S = SAHNELER[s.tip];
