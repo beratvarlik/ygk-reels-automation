@@ -1,0 +1,73 @@
+{
+  "id": "0-1-arti-0-2-neden",
+  "konu": "Temel kavramlar",
+  "soyleyis": {
+    "0.1": "sıfır nokta bir",
+    "0.2": "sıfır nokta iki",
+    "0.3": "sıfır nokta üç",
+    "isclose": "iz kloz"
+  },
+  "aciklama": "0.1 ile 0.2'yi toplayınca neden tam 0.3 çıkmıyor? Cevap, bilgisayarın sayıları ikilik düzende saklamasında. Ondalıklı sayıları karşılaştırırken bunu aklında tut. Ses: yapay zekâ",
+  "etiketler": ["yazilim", "programlama", "python", "kodlama", "bilgisayar"],
+  "sahneler": [
+    {
+      "tip": "baslik",
+      "baslik": "0.1 + 0.2 neden 0.3 değil?",
+      "ornek": "0.1 + 0.2 == 0.3",
+      "sonuc": "False",
+      "satirlar": [
+        { "metin": "Bilgisayara göre 0.1 artı 0.2, 0.3 etmiyor.", "eylemler": [{ "tip": "goster", "kelime": "etmiyor" }] }      ]
+    },
+    {
+      "tip": "kod",
+      "baslik": "Python'da dene",
+      "kod": ["toplam = 0.1 + 0.2", "print(toplam)", "print(toplam == 0.3)"],
+      "satirlar": [
+        { "metin": "Python'da bu ikisini topla.", "eylemler": [{ "tip": "satir", "no": 1, "kelime": "topla" }] },
+        { "metin": "En sonda fazladan bir dört görürsün.", "eylemler": [{ "tip": "satir", "no": 2, "cikti": "0.30000000000000004", "kelime": "dört" }] }
+      ]
+    },
+    {
+      "tip": "karsilastir",
+      "baslik": "Bitmeyen sayılar",
+      "taraflar": [
+        { "baslik": "Onluk düzen", "maddeler": ["1 / 3 = 0.333333...", "Basamaklar hiç bitmez"] },
+        { "baslik": "İkilik düzen", "maddeler": ["0.1 = 0.000110011...", "Basamaklar yine bitmez"] }
+      ],
+      "satirlar": [
+        { "metin": "Bir bölü üçü ondalıklı sayı olarak yazmayı dene.", "eylemler": [{ "tip": "goster", "taraf": 0, "madde": 0, "kelime": "üçü" }] },
+        { "metin": "Üçler bitmez, bir yerde kesersin.", "eylemler": [{ "tip": "goster", "taraf": 0, "madde": 1, "kelime": "bitmez" }] },
+        { "metin": "Bilgisayar sayıları ikilik düzende tutar.", "eylemler": [{ "tip": "vurgu", "taraf": 1, "kelime": "ikilik" }] },
+        { "metin": "Bu düzende 0.1 yazarken de basamaklar hiç bitmez.", "eylemler": [
+          { "tip": "goster", "taraf": 1, "madde": 0, "kelime": "0.1" },
+          { "tip": "goster", "taraf": 1, "madde": 1, "kelime": "bitmez" }] }
+      ]
+    },
+    {
+      "tip": "buyuk",
+      "baslik": "Bellekte ne durur?",
+      "metin": "0.1",
+      "not": "bellekte yaklaşık değeri durur",
+      "satirlar": [
+        { "metin": "Bellekte yer sınırlı, o yüzden yakın bir değer saklanır.", "eylemler": [{ "tip": "degis", "metin": "≈ 0.1", "not": "sayı bir yerde kesilip yuvarlanır", "kelime": "yakın" }] },
+        { "metin": "Aradaki küçük farka yuvarlama hatası denir.", "eylemler": [{ "tip": "degis", "metin": "küçük fark", "not": "yuvarlama hatası", "baslik": "Yuvarlama hatası", "kelime": "farka" }] },
+        { "metin": "Toplarken bu farklar sonuca da yansır." }
+      ]
+    },
+    {
+      "tip": "kod",
+      "baslik": "Doğru karşılaştırma",
+      "kod": ["from math import isclose", "toplam = 0.1 + 0.2", "print(isclose(toplam, 0.3))"],
+      "satirlar": [
+        { "metin": "Ondalıklıları çift eşittirle karşılaştırma.", "eylemler": [{ "tip": "satir", "no": 2, "kelime": "Ondalıklıları" }] },
+        { "metin": "Onun yerine isclose ile yeterince yakın mı diye bak.", "eylemler": [{ "tip": "satir", "no": 3, "cikti": "True", "kelime": "isclose" }] }
+      ]
+    },
+    {
+      "tip": "kapanis",
+      "soru": "Bu hata seni hiç şaşırttı mı?",
+      "cagri": "Yorumlara yaz",
+      "satirlar": [{ "metin": "Bu hata seni hiç şaşırttı mı? Yorumlara yaz." }]
+    }
+  ]
+}
