@@ -19,7 +19,7 @@ export const Altyazi: React.FC<{satirlar: Kelime[][]}> = ({satirlar}) => {
   const k = useCurrentFrame();
   const hepsi = satirlar.flatMap(obekle);
   const i = hepsi.findLastIndex((o) => k >= o[0].bas - 2);
-  if (i < 0 || k > hepsi[i][hepsi[i].length - 1].son + 10) return null;
+  if (i < 0 || k > hepsi[i][hepsi[i].length - 1].son + 16) return null;
   return (
     <div style={{position: 'absolute', left: SOL, width: GEN, top: 1330, minHeight: 150, fontFamily: BASLIK, fontWeight: 700, fontSize: 62, lineHeight: 1.18, color: R.yazi, textWrap: 'balance'}}>
       {hepsi[i].map((w, j) => (

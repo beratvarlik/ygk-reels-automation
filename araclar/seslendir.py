@@ -10,8 +10,10 @@ KOK = Path(__file__).resolve().parent.parent
 FPS = 30
 MUZIK = 0            # fon müziği seviyesi: 0 kapalı, 0.15 hafif
 SES = "Charon"       # Gemini ses adı; --ses ile değiştirilebilir
-BAS, SON = 0.30, 0.40     # sahne başı / sonu boşluk (sn)
-ARA = 0.16           # satır arası
+BAS, SON = 0.40, 0.65     # sahne başı / sonu boşluk (sn)
+ARA = 0.50           # cümleler arası duraksama (sn)
+VIRGUL = 0.14        # virgüllerdeki duraksamaya eklenen süre (sn)
+TEMPO = 0.95         # konuşma hızı: 1 özgün, küçüldükçe yavaşlar
 KAPANIS = 1.5        # son sahnede fazladan bekleme
 EFEKT_GECIKME = {"push": 0.23}   # blok yere değdiğinde duyulsun
 
@@ -68,6 +70,15 @@ def duraklar(x, sr, en_az=0.11):
     return cik
 
 
+def yavaslat(x, sr):
+    """Ses perdesini değiştirmeden konuşmayı TEMPO oranında yavaşlatır."""
+    if TEMPO == 1:
+        return x
+    c = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", f"atempo={TEMPO}", "-f", "f32le", "-"],
+                       input=x.astype("<f4").tobytes(), stdout=subprocess.PIPE, check=True)
+    return np.frombuffer(c.stdout, "<f4")
+
+
 def dagit(ks, bas, son):
     w = [len(re.sub(r"\W", "", soyle(k))) + 1 for k in ks]
     t, cik = bas, []
@@ -84,14 +95,18 @@ def satir_seslendir(ses, metin):
     cumleler = CUMLE.findall(metin)
     for ci, c in enumerate(cumleler):
         ks = c.split()
-        x = kirp(ses.oku(), ses.sr)
-        sure = len(x) / ses.sr
+        x = kirp(yavaslat(ses.oku(), ses.sr), ses.sr)
         obek = [[]]
         for i, k in enumerate(ks):
             obek[-1].append(k)
             if k[-1] in ",:;" and i < len(ks) - 1:
                 obek.append([])
         d = sorted(sorted(duraklar(x, ses.sr), key=lambda a: a[0] - a[1])[:len(obek) - 1])
+        for i, (d0, d1) in enumerate(d):          # her duraksamayı ortasından uzat
+            d0, d1 = d0 + i * VIRGUL, d1 + i * VIRGUL
+            x = np.insert(x, int((d0 + d1) / 2 * ses.sr), np.zeros(int(VIRGUL * ses.sr)))
+            d[i] = (d0, d1 + VIRGUL)
+        sure = len(x) / ses.sr
         if len(d) == len(obek) - 1:
             sinir = [0.0] + [v for a in d for v in a] + [sure]
             for i, o in enumerate(obek):
@@ -101,8 +116,8 @@ def satir_seslendir(ses, metin):
         parca.append(x)
         t += sure
         if ci < len(cumleler) - 1:
-            parca.append(np.zeros(int(0.22 * ses.sr)))
-            t += 0.22
+            parca.append(np.zeros(int(ARA * ses.sr)))
+            t += ARA
     return np.concatenate(parca), kelimeler, t
 
 
