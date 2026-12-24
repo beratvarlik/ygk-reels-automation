@@ -95,7 +95,7 @@ def _bol(x, sr, cumleler):
     for (a, b), c, ww in zip(sinir, cumleler, w):
         if not 0.4 < (b - a) / (ww * hiz) < 2.6:
             raise ValueError(f"cümle süresi beklenenden çok farklı: {c}")
-    return [x[max(0, int((a - 0.03) * sr)):int((b + 0.05) * sr)] for a, b in sinir]
+    return [x[max(0, int((a - 0.06) * sr)):int((b + 0.12) * sr)] for a, b in sinir]
 
 
 def seslendir(cumleler, ses):

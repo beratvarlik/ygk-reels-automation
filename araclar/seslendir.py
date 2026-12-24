@@ -45,7 +45,7 @@ def soyle(kelime):
     return m[1] + (SOZLUK[kucult(kok)] + ek if kucult(kok) in SOZLUK else m[2]) + m[3]
 
 
-def kirp(x, sr, esik=0.012, pay=0.03):
+def kirp(x, sr, esik=0.006, pay=0.03):
     dolu = np.flatnonzero(np.abs(x) > esik)
     if not len(dolu):
         return x
