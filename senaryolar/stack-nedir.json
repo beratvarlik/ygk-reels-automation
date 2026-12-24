@@ -1,0 +1,63 @@
+{
+  "id": "stack-nedir",
+  "konu": "Veri yapıları",
+  "durum": "taslak",
+  "sahneler": [
+    {
+      "tip": "baslik",
+      "baslik": "Neyi geri alacağını nereden biliyor?",
+      "gorsel": "geri-al",
+      "satirlar": [
+        { "metin": "Ctrl+Z'ye bastın.", "eylemler": [{ "tip": "bas", "kelime": "bastın" }] },
+        { "metin": "Peki bilgisayar, neyi geri alacağını nereden biliyor?" }
+      ]
+    },
+    {
+      "tip": "stack",
+      "baslik": "stack = yığın",
+      "satirlar": [
+        { "metin": "İşlemleri bir stack'te, yani yığında tutar." },
+        { "metin": "Yaptığın her işlem üst üste dizilir.", "eylemler": [
+          { "tip": "push", "etiket": "yaz", "kelime": "her", "baslik": "her işlem üst üste" },
+          { "tip": "push", "etiket": "kalın", "kelime": "üste", "baslik": "her işlem üst üste" }] },
+        { "metin": "En üste eklemeye push denir.", "eylemler": [{ "tip": "push", "etiket": "renk", "kelime": "eklemeye" }] },
+        { "metin": "En üsttekini çıkarmaya ise pop.", "eylemler": [{ "tip": "pop", "kelime": "çıkarmaya" }] },
+        { "metin": "Alttakini almak için, önce üsttekini çıkarman gerekir.", "eylemler": [{ "tip": "salla", "hedef": 0, "kelime": "almak", "baslik": "alttaki sıkıştı" }] },
+        { "metin": "Yani son giren, ilk çıkar.", "eylemler": [{ "tip": "vurgu", "kelime": "son", "baslik": "Son giren, ilk çıkar", "alt": "LIFO: Last In, First Out" }] }
+      ]
+    },
+    {
+      "tip": "kod",
+      "baslik": "Python'da stack",
+      "kod": ["gecmis = []", "gecmis.append(\"yaz\")", "gecmis.append(\"kalın\")", "gecmis.append(\"renk\")", "", "son = gecmis.pop()", "print(son)"],
+      "degisken": "gecmis",
+      "satirlar": [
+        { "metin": "Python'da bir liste yeter.", "eylemler": [{ "tip": "satir", "no": 1, "liste": [] }] },
+        { "metin": "Eklemek için append yazarsın.", "eylemler": [
+          { "tip": "satir", "no": 2, "liste": ["yaz"] },
+          { "tip": "satir", "no": 3, "liste": ["yaz", "kalın"], "kelime": "append" },
+          { "tip": "satir", "no": 4, "liste": ["yaz", "kalın", "renk"], "kelime": "yazarsın" }] },
+        { "metin": "Pop ile son ekleneni çıkarırsın.", "eylemler": [
+          { "tip": "satir", "no": 6, "liste": ["yaz", "kalın"], "kelime": "son" },
+          { "tip": "satir", "no": 7, "liste": ["yaz", "kalın"], "cikti": "renk", "kelime": "çıkarırsın" }] }
+      ]
+    },
+    {
+      "tip": "stack",
+      "baslik": "çağrı yığını",
+      "satirlar": [
+        { "metin": "Fonksiyon çağrıları da böyle çalışır:", "eylemler": [
+          { "tip": "push", "etiket": "main()", "baslik": "çağrı yığını" },
+          { "tip": "push", "etiket": "hesapla()", "kelime": "çağrıları", "baslik": "çağrı yığını" },
+          { "tip": "push", "etiket": "topla()", "kelime": "böyle", "baslik": "çağrı yığını" }] },
+        { "metin": "en son çağrılan, ilk biter.", "eylemler": [{ "tip": "pop", "kelime": "ilk", "baslik": "topla() bitti" }] }
+      ]
+    },
+    {
+      "tip": "kapanis",
+      "soru": "Stack başka nerede kullanılır?",
+      "cagri": "Yorumlara yaz",
+      "satirlar": [{ "metin": "Sence stack başka nerede kullanılır? Yorumlara yaz." }]
+    }
+  ]
+}

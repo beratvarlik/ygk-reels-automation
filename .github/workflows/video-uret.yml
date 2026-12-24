@@ -1,0 +1,38 @@
+name: Video üret
+on:
+  workflow_dispatch:
+    inputs:
+      senaryo:
+        description: Senaryo adı (senaryolar klasöründeki dosya)
+        default: stack-nedir
+        required: true
+      sesler:
+        description: Ses adı (birden çok ses için virgül koy)
+        default: Charon
+        required: true
+permissions:
+  contents: read
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: npm ci
+      - run: pip install -r araclar/requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npx remotion browser ensure
+      - name: Seslendir ve videoyu üret
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SENARYO: ${{ inputs.senaryo }}
+          SESLER: ${{ inputs.sesler }}
+        run: bash araclar/uret.sh "$SENARYO" "$SESLER"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.senaryo }}
+          path: cikti/*.mp4
