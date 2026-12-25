@@ -218,13 +218,12 @@ def main(kimlik):
         H("dosya", "4-7 sahne olmalı")
     if not ss or tipler[0] != "baslik" or tipler[-1] != "kapanis" or tipler.count("baslik") != 1 or tipler.count("kapanis") != 1:
         H("dosya", "ilk sahne 'baslik', son sahne 'kapanis' olmalı; ikisi de bir kez geçmeli")
-    if kimlik != "stack-nedir":
-        a = yazi("dosya", sen, "aciklama", 700)
-        if "#" in a:
-            H("aciklama", "etiketleri 'etiketler' alanına yaz")
-        for e in yazilar("etiketler", sen.get("etiketler"), 3, 8, 30):
-            if not re.fullmatch(r"\w+", e):
-                H("etiketler", f"yalnızca harf ve rakam, # işaretsiz: {e}")
+    a = yazi("dosya", sen, "aciklama", 700)
+    if "#" in a:
+        H("aciklama", "etiketleri 'etiketler' alanına yaz")
+    for e in yazilar("etiketler", sen.get("etiketler"), 3, 8, 30):
+        if not re.fullmatch(r"\w+", e):
+            H("etiketler", f"yalnızca harf ve rakam, # işaretsiz: {e}")
     harf = cumle = 0
     soz = {**json.loads((KOK / "araclar/soyleyis.json").read_text()), **sen.get("soyleyis", {})}
     soz = {a.lower(): b for a, b in soz.items()}
@@ -262,8 +261,8 @@ def main(kimlik):
         except (TypeError, KeyError, AttributeError, IndexError) as h:
             H(y, f"alanların biçimi hatalı ({h!r})")
     sure = harf / 16.7 + 0.5 * cumle + 0.55 * len(ss) + 2.5
-    if not 31 <= sure <= 44.5:
-        H("süre", f"tahmini {sure:.0f} sn; 31-44 arası olmalı ({harf} karakter, {cumle} cümle). {'Kısalt' if sure > 44.5 else 'Uzat'}.")
+    if not 44 <= sure <= 59:
+        H("süre", f"tahmini {sure:.0f} sn; 44-59 arası olmalı ({harf} karakter, {cumle} cümle). {'Kısalt' if sure > 59 else 'Uzat'}.")
     if hata:
         print("\n".join("HATA " + h for h in hata))
         sys.exit(1)

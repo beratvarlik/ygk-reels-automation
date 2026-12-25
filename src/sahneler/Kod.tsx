@@ -17,7 +17,7 @@ export const KodSahnesi: React.FC<{sahne: Sahne}> = ({sahne}) => {
   const no = interpolate(g, [0, 1], [onceki?.no ?? e.no, e.no] as number[]);
   const punto = Math.min(48, (GEN - 100) / (Math.max(...kod.map((s) => s.length)) * 0.6));
   const alt = UST + kod.length * SATIR + 64;
-  const cikti = adimlar.find((x) => x.cikti);
+  const cikti = adimlar.filter((x) => x.cikti && x.kare <= k).at(-1);
   // bir öğe hangi karede geldi, hangi karede gitti
   const ogeler = new Map<number, {ad: string; gel: number; git?: number}>();
   adimlar.forEach((a, n) => {
@@ -45,7 +45,7 @@ export const KodSahnesi: React.FC<{sahne: Sahne}> = ({sahne}) => {
         })}
         <span style={{fontSize: 80, fontWeight: 500}}>]</span>
       </div>}
-      {cikti && k >= cikti.kare && (
+      {cikti && (
         <div style={{position: 'absolute', left: SOL, top: alt + (sahne.degisken ? 152 : 44), fontFamily: MONO, fontSize: 48, color: R.yazi, opacity: spring({frame: k - cikti.kare, fps, config: {damping: 200}, durationInFrames: 8})}}>
           <span style={{color: '#8fc4dd'}}>çıktı </span><b>{cikti.cikti}</b>
         </div>

@@ -1,72 +1,270 @@
 {
-  "id": "0-1-arti-0-2-neden",
-  "konu": "Programlama temelleri",
-  "soyleyis": {
-    "0.1": "sıfır nokta bir",
-    "0.2": "sıfır nokta iki",
-    "0.3": "sıfır nokta üç",
-    "isclose": "iz kloz"
-  },
-  "aciklama": "0.1 ile 0.2'yi toplayınca neden tam 0.3 çıkmıyor? Cevap, bilgisayarın sayıları ikilik düzende saklamasında. Ondalıklı sayıları karşılaştırırken bunu aklında tut. Ses: yapay zekâ",
-  "etiketler": ["yazilim", "programlama", "python", "kodlama", "bilgisayar"],
-  "sahneler": [
+ "id": "0-1-arti-0-2-neden",
+ "konu": "Programlama temelleri",
+ "soyleyis": {
+  "0.1": "sıfır nokta bir",
+  "0.2": "sıfır nokta iki",
+  "0.3": "sıfır nokta üç",
+  "isclose": "iz kloz",
+  "IEEE": "ay tripıl i",
+  "754": "yedi yüz elli dört",
+  "64": "altmış dört",
+  "52": "elli iki",
+  "Decimal": "desimıl"
+ },
+ "aciklama": "0.1 + 0.2 neden tam 0.3 değil? Cevap, ondalıklı sayıların IEEE 754 standardıyla ikilik tabanda saklanmasında. Kayan nokta, yuvarlama hatası ve doğru karşılaştırma bu videoda. Ses: yapay zekâ",
+ "etiketler": [
+  "yazilim",
+  "programlama",
+  "python",
+  "ieee754",
+  "kodlama",
+  "bilgisayarmuhendisligi"
+ ],
+ "sahneler": [
+  {
+   "tip": "baslik",
+   "baslik": "0.1 + 0.2 neden 0.3 değil?",
+   "ornek": "0.1 + 0.2 == 0.3",
+   "sonuc": "False",
+   "satirlar": [
     {
-      "tip": "baslik",
-      "baslik": "0.1 + 0.2 neden 0.3 değil?",
-      "ornek": "0.1 + 0.2 == 0.3",
-      "sonuc": "False",
-      "satirlar": [
-        { "metin": "Bilgisayara göre 0.1 artı 0.2, 0.3 etmiyor.", "eylemler": [{ "tip": "goster", "kelime": "etmiyor" }] }      ]
-    },
-    {
-      "tip": "kod",
-      "baslik": "Python'da dene",
-      "kod": ["toplam = 0.1 + 0.2", "print(toplam)", "print(toplam == 0.3)"],
-      "satirlar": [
-        { "metin": "Python'da bu ikisini topla.", "eylemler": [{ "tip": "satir", "no": 1, "kelime": "topla" }] },
-        { "metin": "En sonda fazladan bir dört görürsün.", "eylemler": [{ "tip": "satir", "no": 2, "cikti": "0.30000000000000004", "kelime": "dört" }] }
-      ]
-    },
-    {
-      "tip": "karsilastir",
-      "baslik": "Bitmeyen sayılar",
-      "taraflar": [
-        { "baslik": "Onluk düzen", "maddeler": ["1 / 3 = 0.333333...", "Basamaklar hiç bitmez"] },
-        { "baslik": "İkilik düzen", "maddeler": ["0.1 = 0.000110011...", "Basamaklar yine bitmez"] }
-      ],
-      "satirlar": [
-        { "metin": "Bir bölü üçü ondalıklı yazmayı dene.", "eylemler": [{ "tip": "goster", "taraf": 0, "madde": 0, "kelime": "üçü" }] },
-        { "metin": "Üçler bitmez, bir yerde kesersin.", "eylemler": [{ "tip": "goster", "taraf": 0, "madde": 1, "kelime": "bitmez" }] },
-        { "metin": "Bilgisayar sayıları ikilik düzende tutar.", "eylemler": [{ "tip": "vurgu", "taraf": 1, "kelime": "ikilik" }] },
-        { "metin": "Orada da 0.1'in basamakları bitmez.", "eylemler": [
-          { "tip": "goster", "taraf": 1, "madde": 0, "kelime": "0.1'in" },
-          { "tip": "goster", "taraf": 1, "madde": 1, "kelime": "bitmez" }] }
-      ]
-    },
-    {
-      "tip": "buyuk",
-      "baslik": "Bellekte ne durur?",
-      "metin": "0.1",
-      "not": "bellekte yaklaşık değeri durur",
-      "satirlar": [
-        { "metin": "Bellek sınırlı, o yüzden yakın bir değer saklanır.", "eylemler": [{ "tip": "degis", "metin": "≈ 0.1", "not": "sayı bir yerde kesilip yuvarlanır", "kelime": "yakın" }] },
-        { "metin": "Aradaki fark toplama da yansır, buna yuvarlama hatası denir.", "eylemler": [{ "tip": "degis", "metin": "küçük fark", "not": "yuvarlama hatası", "baslik": "Yuvarlama hatası", "kelime": "yuvarlama" }] }
-      ]
-    },
-    {
-      "tip": "kod",
-      "baslik": "Doğru karşılaştırma",
-      "kod": ["from math import isclose", "toplam = 0.1 + 0.2", "print(isclose(toplam, 0.3))"],
-      "satirlar": [
-        { "metin": "Ondalıklıları çift eşittirle karşılaştırma.", "eylemler": [{ "tip": "satir", "no": 2, "kelime": "Ondalıklıları" }] },
-        { "metin": "Onun yerine isclose ile yakın mı diye bak.", "eylemler": [{ "tip": "satir", "no": 3, "cikti": "True", "kelime": "isclose" }] }
-      ]
-    },
-    {
-      "tip": "kapanis",
-      "soru": "Bu hata seni hiç şaşırttı mı?",
-      "cagri": "Yorumlara yaz",
-      "satirlar": [{ "metin": "Bu hata seni hiç şaşırttı mı? Yorumlara yaz." }]
+     "metin": "Bilgisayara göre 0.1 artı 0.2, 0.3 etmiyor.",
+     "eylemler": [
+      {
+       "tip": "goster",
+       "kelime": "etmiyor"
+      }
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "tip": "kod",
+   "baslik": "Python'da dene",
+   "kod": [
+    "toplam = 0.1 + 0.2",
+    "print(toplam)"
+   ],
+   "satirlar": [
+    {
+     "metin": "Python'da topladığında sonda fazladan bir dört çıkar.",
+     "eylemler": [
+      {
+       "tip": "satir",
+       "no": 1,
+       "kelime": "topladığında"
+      },
+      {
+       "tip": "satir",
+       "no": 2,
+       "cikti": "0.30000000000000004",
+       "kelime": "dört"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tip": "karsilastir",
+   "baslik": "Taban farkı",
+   "taraflar": [
+    {
+     "baslik": "Onluk taban",
+     "maddeler": [
+      "1 / 3 = 0.333333...",
+      "3 sürekli tekrar eder"
+     ]
+    },
+    {
+     "baslik": "İkilik taban",
+     "maddeler": [
+      "0.1 = 0.000110011...",
+      "0011 sürekli tekrar eder"
+     ]
+    }
+   ],
+   "satirlar": [
+    {
+     "metin": "Bir bölü üç, onluk tabanda sonsuza kadar sürer.",
+     "eylemler": [
+      {
+       "tip": "goster",
+       "taraf": 0,
+       "madde": 0,
+       "kelime": "üç"
+      },
+      {
+       "tip": "goster",
+       "taraf": 0,
+       "madde": 1,
+       "kelime": "sonsuza"
+      }
+     ]
+    },
+    {
+     "metin": "0.1 de ikilik tabanda böyledir: devirli bir sayıdır.",
+     "eylemler": [
+      {
+       "tip": "goster",
+       "taraf": 1,
+       "madde": 0,
+       "kelime": "ikilik"
+      },
+      {
+       "tip": "goster",
+       "taraf": 1,
+       "madde": 1,
+       "kelime": "devirli"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tip": "tablo",
+   "baslik": "64 bitlik sayı",
+   "alt": "IEEE 754, çift duyarlık",
+   "tablolar": [
+    {
+     "sutunlar": [
+      "bölüm",
+      "bit",
+      "görevi"
+     ],
+     "veri": [
+      [
+       "işaret",
+       "1",
+       "artı / eksi"
+      ],
+      [
+       "üs",
+       "11",
+       "ölçek"
+      ],
+      [
+       "kesir",
+       "52",
+       "basamaklar"
+      ]
+     ]
+    }
+   ],
+   "satirlar": [
+    {
+     "metin": "Çoğu dil ondalıklı sayıları IEEE 754 standardıyla, yani kayan noktalı saklar.",
+     "eylemler": [
+      {
+       "tip": "vurgu",
+       "satir": [
+        1
+       ],
+       "kelime": "kayan"
+      }
+     ]
+    },
+    {
+     "metin": "64 bitin yalnızca 52 tanesi basamaklara ayrılır.",
+     "eylemler": [
+      {
+       "tip": "vurgu",
+       "satir": [
+        2
+       ],
+       "kelime": "52"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tip": "buyuk",
+   "baslik": "Bellekteki değer",
+   "metin": "0.1",
+   "not": "senin yazdığın",
+   "satirlar": [
+    {
+     "metin": "Sığmayan kısım yuvarlanır, bellekte 0.1'e çok yakın bir sayı kalır.",
+     "eylemler": [
+      {
+       "tip": "degis",
+       "metin": "0.1000000000000000055…",
+       "not": "bellekte duran",
+       "kelime": "yuvarlanır"
+      }
+     ]
+    },
+    {
+     "metin": "Bu farka yuvarlama hatası denir ve işlem yaptıkça birikebilir.",
+     "eylemler": [
+      {
+       "tip": "degis",
+       "metin": "yuvarlama hatası",
+       "not": "rounding error",
+       "kelime": "yuvarlama"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tip": "kod",
+   "baslik": "Doğru karşılaştırma",
+   "kod": [
+    "from math import isclose",
+    "toplam = 0.1 + 0.2",
+    "print(isclose(toplam, 0.3))",
+    "",
+    "from decimal import Decimal",
+    "print(Decimal(\"0.1\") * 3)"
+   ],
+   "satirlar": [
+    {
+     "metin": "Bu yüzden çift eşittir yerine isclose kullan.",
+     "eylemler": [
+      {
+       "tip": "satir",
+       "no": 2
+      },
+      {
+       "tip": "satir",
+       "no": 3,
+       "cikti": "True",
+       "kelime": "isclose"
+      }
+     ]
+    },
+    {
+     "metin": "Farkın belli bir toleransın altında kalmasına bakar."
+    },
+    {
+     "metin": "Para hesabında ise onluk tabanda çalışan Decimal daha güvenlidir.",
+     "eylemler": [
+      {
+       "tip": "satir",
+       "no": 5,
+       "kelime": "onluk"
+      },
+      {
+       "tip": "satir",
+       "no": 6,
+       "cikti": "0.3",
+       "kelime": "Decimal"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tip": "kapanis",
+   "soru": "Bu hatayla hiç karşılaştın mı?",
+   "cagri": "Yorumlara yaz",
+   "satirlar": [
+    {
+     "metin": "Bu hatayla hiç karşılaştın mı? Yorumlara yaz."
+    }
+   ]
+  }
+ ]
 }

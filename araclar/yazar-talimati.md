@@ -1,16 +1,18 @@
 # Reels senaryosu yazma kuralları
 
-ÇOMÜ Yazılım Geliştirme Kulübü'nün Instagram hesabı için 30-45 saniyelik, Türkçe, sesli ve animasyonlu eğitim videoları hazırlıyoruz. İzleyen, yazılıma yeni başlamış bir üniversite öğrencisi. Çıktı `senaryolar/<id>.json` dosyasıdır; videoyu sistem bundan üretir.
+ÇOMÜ Yazılım Geliştirme Kulübü'nün Instagram hesabı için 45-60 saniyelik, Türkçe, sesli ve animasyonlu eğitim videoları hazırlıyoruz. İzleyen, bilgisayar veya yazılım mühendisliği okuyan bir üniversite öğrencisi: konuyu ilk kez duyuyor olabilir ama gerçek terimleri ve işin mantığını öğrenmek istiyor. Çıktı `senaryolar/<id>.json` dosyasıdır; videoyu sistem bundan üretir.
 
 ## Anlatım
 - İlk iki saniyede merak uyandıran, günlük hayattan bir soru ya da şaşırtıcı bir örnek ver. "Bu videoda", "merhaba arkadaşlar" gibi girişler yok.
 - Tek bir fikir anlat. Tek bir örneği baştan sona sürdür; her sahnede yeni örnek açma.
 - Terimi önce örnekle göster, sonra adını söyle.
+- Kavramsal derinlik ver. Her videoda şunlar bulunsun: kavramın kısa ve doğru tanımı, arkada nasıl çalıştığı, neden böyle olduğu, bir sınırı ya da maliyeti (karmaşıklık, bellek, hata durumu) ve gerçek bir kullanım yeri.
+- Alanın gerçek terimlerini kullan: video başına 4-6 terim. İlk geçtiği cümlede ne olduğunu açıkla; yaygınsa İngilizcesini de söyle ("çağrı yığını, yani call stack"). Açıklamadığın terimi kullanma, terimleri art arda sıralama.
 - Kısa, konuşur gibi cümleler. "Sen" diye seslen. Bir cümlede bir bilgi.
 - Abartma, klişe kullanma: "devrim", "sihirli", "işte bu kadar", "X değil, Y" kalıbı yok. Emoji yok.
 - Her bilgi doğru olmalı. Basitleştirebilirsin ama yanlışlaştırma. Emin olmadığın sayı, tarih, isim yazma. Kod gerçekten çalışmalı ve gösterilen çıktı birebir doğru olmalı.
 - Güvenlik konularında yalnızca korunmayı anlat; saldırıyı uygulanabilir ayrıntıyla verme. Gerçek kişi, şirket ya da öğrenci hedef alma.
-- Toplam 420-520 karakter konuşma, 10-14 cümle. Bu yaklaşık 40 saniye eder. Süre okunuşa göre hesaplanır: "0.1" üç karakter değil, "sıfır nokta bir" sayılır.
+- Toplam 600-740 karakter konuşma, 12-17 cümle, 6-7 sahne. Bu yaklaşık 55 saniye eder; 60 saniyeyi geçme. Süre okunuşa göre hesaplanır: "0.1" üç karakter değil, "sıfır nokta bir" sayılır.
 
 ## Konuşma metni ve ses
 - `metin` hem okunur hem altyazı olur. Sembol yazma; "eşittir", "artı" gibi yazıyla yaz.
@@ -51,6 +53,6 @@ Toplam 4-7 sahne. İlki `baslik`, sonuncusu `kapanis`.
 ```
 `aciklama` Instagram açıklamasıdır: 2-4 kısa cümle, sonunda "Ses: yapay zekâ". `etiketler` 3-8 adet, # işaretsiz, Türkçe karaktersiz.
 
-`senaryolar/stack-nedir.json` onaylanmış örnektir (açıklama ve etiket alanları eklenmeden önce yazıldı). Üslubunu ve eylem yoğunluğunu örnek al, cümlelerini kopyalama.
+`senaryolar/stack-nedir.json` örnektir. Üslubunu, kavramsal düzeyini ve eylem yoğunluğunu örnek al, cümlelerini kopyalama.
 
 Bitirmeden `python araclar/dogrula.py <id>` çalıştır ve "Tamam" yazana kadar düzelt.
