@@ -1,5 +1,5 @@
 [
-  {"no": 0, "id": "stack-nedir", "kategori": "Veri yapıları", "baslik": "Stack nedir?", "durum": "incelemede"},
+  {"no": 0, "id": "stack-nedir", "kategori": "Veri yapıları", "baslik": "Stack nedir?", "durum": "onayli"},
   {"no": 16, "id": "0-1-arti-0-2-neden", "kategori": "Programlama temelleri", "baslik": "0.1 + 0.2 neden 0.3 değil?", "durum": "incelemede"},
   {"no": 25, "id": "adres-cubuguna-yazinca-ne-olur", "kategori": "Web", "baslik": "Adres çubuğuna yazınca ne olur?", "durum": "bekliyor"},
   {"no": 44, "id": "chatgpt-cevabi-nasil-yaziyor", "kategori": "Yapay zekâ", "baslik": "ChatGPT cevabı nasıl yazıyor?", "durum": "bekliyor"},
