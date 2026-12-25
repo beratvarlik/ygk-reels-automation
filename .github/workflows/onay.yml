@@ -5,7 +5,7 @@ on:
 permissions:
   contents: write
   issues: write
-concurrency: icerik
+concurrency: onay-${{ github.event.issue.number }}
 jobs:
   isle:
     # Repo herkese açık: yalnızca repo sahibinin, bizim açtığımız kayıttaki yorumu işlenir.
@@ -20,7 +20,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       KAYIT: ${{ github.event.issue.number }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Komutu oku
         id: komut
         env:
@@ -33,15 +33,14 @@ jobs:
           ISLEM: ${{ steps.komut.outputs.islem }}
         run: |
           if [ "$ISLEM" = onay ]; then durum=onayli; mesaj="Onaylandı, yayın sırasına eklendi."; else durum=reddedildi; mesaj="Bu konu atlandı, yayınlanmayacak."; fi
-          python3 araclar/sira.py durum "$ID" "$durum"
-          bash araclar/kaydet.sh "Konu $durum: $ID"
+          bash araclar/kaydet.sh "Konu $durum: $ID" "$ID" "$durum"
           gh issue comment "$KAYIT" --body "$mesaj"
           gh issue close "$KAYIT"
       - if: steps.komut.outputs.islem == 'duzelt'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - if: steps.komut.outputs.islem == 'duzelt'
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with: { python-version: "3.13" }
       - if: steps.komut.outputs.islem == 'duzelt'
         name: Araçları kur

@@ -17,10 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "3.13" }
       - run: npm ci
       - run: pip install -r araclar/requirements.txt
@@ -40,7 +40,7 @@ jobs:
           git diff --cached --quiet || { git commit -m "Seslendirme: ${SENARYO}"; git pull --rebase; git push; }
         env:
           SENARYO: ${{ inputs.senaryo }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ inputs.senaryo }}
           path: cikti/*.mp4

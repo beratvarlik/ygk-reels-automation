@@ -3,7 +3,7 @@
 ÇOMÜ Yazılım Geliştirme Kulübü için eğitici Reels üretir. Senaryo JSON olarak yazılır; seslendirme, altyazı, animasyon ve animasyon sesleri otomatik eklenir. Fon müziği kapalıdır (`araclar/seslendir.py` içinde `MUZIK`).
 
 ## Nasıl çalışır?
-1. **Actions > Yeni video hazırla > Run workflow** sıradaki konuyu alır (istersen konu numarası yaz).
+1. Her pazartesi ve perşembe sabahı sıradaki konu kendiliğinden hazırlanır. Elle başlatmak için: **Actions > Yeni video hazırla > Run workflow** (istersen konu numarası yaz). Onay bekleyen 4 video varsa zamanlanmış üretim atlanır.
 2. Claude metni yazar, ikinci turda denetler. Gemini (Kore) seslendirir, video üretilir.
 3. **Issues** bölümünde "Onay bekliyor" kaydı açılır. Videoyu izleyip yorum yaz:
    - `onay`: yayın sırasına girer
