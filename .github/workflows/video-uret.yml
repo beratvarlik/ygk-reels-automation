@@ -8,7 +8,7 @@ on:
         required: true
       sesler:
         description: Ses adı (birden çok ses için virgül koy)
-        default: Charon
+        default: Kore
         required: true
 permissions:
   contents: write

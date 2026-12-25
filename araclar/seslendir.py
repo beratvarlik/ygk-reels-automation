@@ -1,5 +1,5 @@
 """Senaryo JSON'undan seslendirme, zamanlama ve ses karışımı üretir.
-Kullanım: python araclar/seslendir.py stack-nedir --ses Charon"""
+Kullanım: python araclar/seslendir.py stack-nedir --ses Kore"""
 import json, re, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
@@ -9,7 +9,7 @@ from muzik import SR, muzik, efekt
 KOK = Path(__file__).resolve().parent.parent
 FPS = 30
 MUZIK = 0            # fon müziği seviyesi: 0 kapalı, 0.15 hafif
-SES = "Charon"       # Gemini ses adı; --ses ile değiştirilebilir
+SES = json.loads((KOK / "marka.json").read_text())["ses"]   # Gemini ses adı; --ses ile değiştirilebilir
 BAS, SON = 0.40, 0.65     # sahne başı / sonu boşluk (sn)
 ARA = 0.50           # cümleler arası duraksama (sn)
 VIRGUL = 0.14        # virgüllerdeki duraksamaya eklenen süre (sn)

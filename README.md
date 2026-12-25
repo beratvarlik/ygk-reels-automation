@@ -4,7 +4,7 @@
 
 ## Nasıl çalışır?
 1. **Actions > Yeni video hazırla > Run workflow** sıradaki konuyu alır (istersen konu numarası yaz).
-2. Claude metni yazar, ikinci turda denetler. Gemini (Charon) seslendirir, video üretilir.
+2. Claude metni yazar, ikinci turda denetler. Gemini (Kore) seslendirir, video üretilir.
 3. **Issues** bölümünde "Onay bekliyor" kaydı açılır. Videoyu izleyip yorum yaz:
    - `onay`: yayın sırasına girer
    - `düzelt: neyin değişeceği`: yeniden yazılır, yeni video aynı kayda gelir
@@ -24,7 +24,7 @@ Repoyu devretmeden önce ikisini de sil; kişisel hesaplara bağlılar.
 - `araclar/yazar-talimati.md`: metin yazım kuralları ve sahne tipleri
 - `araclar/dogrula.py`: senaryo denetimi
 - `araclar/soyleyis.json`: yanlış okunan kelimelerin söylenişi
-- `marka.json`: kulüp adı, logo, renkler
+- `marka.json`: kulüp adı, logo, renkler, seslendiren ses (`ses`)
 - `src/sahneler/`: animasyon sahneleri
 - `lisanslar/LISANSLAR.md`: lisans notları
 

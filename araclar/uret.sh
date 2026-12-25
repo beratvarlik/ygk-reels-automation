@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kullanım: bash araclar/uret.sh stack-nedir Charon,Kore
+# Kullanım: bash araclar/uret.sh stack-nedir Kore
 set -euo pipefail
 cd "$(dirname "$0")/.."
 senaryo="$1"
