@@ -1,6 +1,6 @@
 import {useCurrentFrame} from 'remotion';
 import {BASLIK, GEN, KOYU, R, SOL, sigdir, type Sahne} from '../tema';
-import {SahneBasligi, sonVurgu, useGecis} from './ortak';
+import {SahneBasligi, altPayi, sonVurgu, useGecis} from './ortak';
 
 // Üst üste iki kart. Maddeler "goster" eylemiyle tek tek gelir.
 export const KarsilastirSahnesi: React.FC<{sahne: Sahne}> = ({sahne}) => {
@@ -13,7 +13,7 @@ export const KarsilastirSahnesi: React.FC<{sahne: Sahne}> = ({sahne}) => {
       {sahne.taraflar.map((t: {baslik: string; maddeler: string[]}, i: number) => {
         const vur = v?.taraf === i;
         return (
-          <div key={i} style={{position: 'absolute', left: SOL, top: 500 + i * 385, width: GEN, height: 355, borderRadius: 28, background: i ? KOYU : R.panel, outline: vur ? `8px solid ${R.yazi}` : 'none', opacity: v && v.taraf !== undefined && !vur ? 0.5 : 1, padding: '32px 44px', boxSizing: 'border-box', fontFamily: BASLIK, color: R.yazi}}>
+          <div key={i} style={{position: 'absolute', left: SOL, top: 500 + altPayi(sahne) + i * 385, width: GEN, height: 355, borderRadius: 28, background: i ? KOYU : R.panel, outline: vur ? `8px solid ${R.yazi}` : 'none', opacity: v && v.taraf !== undefined && !vur ? 0.5 : 1, padding: '32px 44px', boxSizing: 'border-box', fontFamily: BASLIK, color: R.yazi}}>
             <div style={{fontWeight: 800, fontSize: 60, lineHeight: 1.1, color: i ? '#7cc6e8' : R.yazi}}>{t.baslik}</div>
             {t.maddeler.map((m, j) => {
               const e = sahne.eylemler.find((q) => q.tip === 'goster' && q.taraf === i && q.madde === j);

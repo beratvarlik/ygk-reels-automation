@@ -52,10 +52,14 @@ def _duraklar(x, sr, en_az=0.14):
         j = i
         while j < len(sessiz) and sessiz[j]:
             j += 1
-        if (j - i) * 0.01 >= en_az:
-            cik.append((i * 0.01, j * 0.01))
+        if (j - i) * 0.01 >= 0.05:
+            # nefes ve tıkırtı duraksamayı bölmesin: arada çok kısa ses varsa birleştir
+            if cik and i * 0.01 - cik[-1][1] <= 0.12:
+                cik[-1] = (cik[-1][0], j * 0.01)
+            else:
+                cik.append((i * 0.01, j * 0.01))
         i = max(j, i + 1)
-    return cik
+    return [(a, b) for a, b in cik if b - a >= en_az]
 
 
 def _bol(x, sr, cumleler):
@@ -83,7 +87,7 @@ def _bol(x, sr, cumleler):
                     ic = sum(b - a for a, b in d[i:j - 1])           # cümle içi duraklar süreye sayılmaz
                     sapma = np.log(max(0.05, dug[j][0] - dug[i][1] - ic) / (w[k - 1] * hiz))
                     odul = min(1.0, dug[j][1] - dug[j][0]) if j < m - 1 else 0
-                    m_ = en[k - 1, i] + sapma ** 2 * 4 - odul
+                    m_ = en[k - 1, i] + sapma ** 2 * 8 - odul
                     if m_ < en[k, j]:
                         en[k, j], geri[k, j] = m_, i
     j, sinir = m - 1, []
@@ -93,7 +97,7 @@ def _bol(x, sr, cumleler):
         j = i
     sinir.reverse()
     for (a, b), c, ww in zip(sinir, cumleler, w):
-        if not 0.4 < (b - a) / (ww * hiz) < 2.6:
+        if not 0.6 < (b - a) / (ww * hiz) < 1.65:
             raise ValueError(f"cümle süresi beklenenden çok farklı: {c}")
     return [x[max(0, int((a - 0.06) * sr)):int((b + 0.12) * sr)] for a, b in sinir]
 

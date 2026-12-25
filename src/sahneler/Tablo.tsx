@@ -1,6 +1,6 @@
 import {useCurrentFrame} from 'remotion';
 import {BASLIK, GEN, KOYU, MONO, R, SOL, sigdir, type Sahne} from '../tema';
-import {SahneBasligi, sonVurgu, useGecis} from './ortak';
+import {SahneBasligi, altPayi, sonVurgu, useGecis} from './ortak';
 
 type T = {ad?: string; sutunlar: string[]; veri: string[][]};
 const S = 84;
@@ -10,7 +10,7 @@ export const TabloSahnesi: React.FC<{sahne: Sahne}> = ({sahne}) => {
   const gecis = useGecis();
   const ts: T[] = sahne.tablolar;
   const v = sonVurgu(sahne, k);
-  let y = 500;
+  let y = 500 + altPayi(sahne);
   return (
     <>
       <SahneBasligi sahne={sahne} />

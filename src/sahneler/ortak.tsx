@@ -27,3 +27,6 @@ export const sonVurgu = (sahne: Sahne, k: number): Eylem | undefined => {
   const e = sahne.eylemler.filter((x) => x.kare <= k && (x.tip === 'vurgu' || x.tip === 'temizle')).at(-1);
   return e?.tip === 'vurgu' ? e : undefined;
 };
+
+/** Alt başlık varsa (sahnede ya da bir eylemde) içerik bu kadar aşağıdan başlar. */
+export const altPayi = (sahne: Sahne) => (sahne.alt || sahne.eylemler.some((e) => e.alt) ? 44 : 0);

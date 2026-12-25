@@ -1,15 +1,16 @@
 import {Easing, interpolate, useCurrentFrame} from 'remotion';
 import {BASLIK, DOLGU, GEN, KOYU, MONO, R, SOL, sigdir, type Sahne} from '../tema';
-import {SahneBasligi, sonVurgu, useGecis} from './ortak';
+import {SahneBasligi, altPayi, sonVurgu, useGecis} from './ortak';
 
 type K = {id: string; etiket: string; alt?: string};
-const UST = 520, ALT = 1230, EN = 470, HAT = SOL + EN + 60;
+const ALT = 1230, EN = 470, HAT = SOL + EN + 60;
 
 // Alt alta kutular; "mesaj" eylemi sağdaki hattan bir kutudan diğerine gider.
 export const AkisSahnesi: React.FC<{sahne: Sahne}> = ({sahne}) => {
   const k = useCurrentFrame();
   const gecis = useGecis();
   const ks: K[] = sahne.kutular;
+  const UST = 520 + altPayi(sahne);
   const h = Math.min(170, (ALT - UST - (ks.length - 1) * 60) / ks.length);
   const adim = (ALT - UST - h) / (ks.length - 1);
   const orta = (id: string) => UST + ks.findIndex((q) => q.id === id) * adim + h / 2;
