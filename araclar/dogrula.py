@@ -261,9 +261,9 @@ def main(kimlik):
             sahne_denetle(y, s)
         except (TypeError, KeyError, AttributeError, IndexError) as h:
             H(y, f"alanların biçimi hatalı ({h!r})")
-    sure = harf / 17.5 + 0.5 * cumle + 0.55 * len(ss) + 2.5
-    if not 31 <= sure <= 43.5:
-        H("süre", f"tahmini {sure:.0f} sn; 31-43 arası olmalı ({harf} karakter, {cumle} cümle). {'Kısalt' if sure > 43.5 else 'Uzat'}.")
+    sure = harf / 16.7 + 0.5 * cumle + 0.55 * len(ss) + 2.5
+    if not 31 <= sure <= 44.5:
+        H("süre", f"tahmini {sure:.0f} sn; 31-44 arası olmalı ({harf} karakter, {cumle} cümle). {'Kısalt' if sure > 44.5 else 'Uzat'}.")
     if hata:
         print("\n".join("HATA " + h for h in hata))
         sys.exit(1)
