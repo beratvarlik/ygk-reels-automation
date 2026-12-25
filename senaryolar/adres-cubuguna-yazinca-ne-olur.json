@@ -1,0 +1,272 @@
+{
+ "id": "adres-cubuguna-yazinca-ne-olur",
+ "konu": "Web",
+ "soyleyis": {
+  "example.com": "egzampıl nokta kom",
+  "Enter'a": "entıra",
+  "IP": "ay pi",
+  "DNS'e": "di en ese",
+  "TCP": "ti si pi",
+  "TLS": "ti el es",
+  "HTTP": "eyç ti ti pi",
+  "HTML": "eyç ti em el",
+  "HTML'i": "eyç ti em eli",
+  "200": "iki yüz",
+  "404": "dört yüz dört"
+ },
+ "aciklama": "Adres çubuğuna bir site yazıp Enter'a basınca arkada neler olduğunu adım adım anlattık. DNS, IP adresi, TCP, TLS, HTTP isteği ve render kavramları tek videoda. Ses: yapay zekâ",
+ "etiketler": [
+  "yazilim",
+  "web",
+  "internet",
+  "dns",
+  "http",
+  "bilgisayarmuhendisligi"
+ ],
+ "sahneler": [
+  {
+   "tip": "baslik",
+   "baslik": "Enter'a basınca ne oluyor?",
+   "ornek": "https://example.com",
+   "satirlar": [
+    {
+     "metin": "example.com yazıp Enter'a bastın."
+    },
+    {
+     "metin": "Sayfa nasıl geliyor?"
+    }
+   ]
+  },
+  {
+   "tip": "akis",
+   "baslik": "Önce adres bulunur",
+   "kutular": [
+    {
+     "id": "tarayici",
+     "etiket": "Tarayıcı"
+    },
+    {
+     "id": "dns",
+     "etiket": "DNS",
+     "alt": "adres rehberi"
+    }
+   ],
+   "satirlar": [
+    {
+     "metin": "Her sunucunun IP adresi denen bir numarası var."
+    },
+    {
+     "metin": "Tarayıcın bu numarayı DNS'e, yani alan adı sistemine sorar.",
+     "eylemler": [
+      {
+       "tip": "goster",
+       "hedef": ["dns"],
+       "kelime": "DNS'e"
+      },
+      {
+       "tip": "mesaj",
+       "kimden": "tarayici",
+       "kime": "dns",
+       "etiket": "IP ne?",
+       "kelime": "sorar"
+      }
+     ]
+    },
+    {
+     "metin": "Cevabı bir süre önbellek denen geçici hafızada tutar.",
+     "eylemler": [
+      {
+       "tip": "mesaj",
+       "kimden": "dns",
+       "kime": "tarayici",
+       "etiket": "IP adresi",
+       "kelime": "Cevabı"
+      },
+      {
+       "tip": "vurgu",
+       "hedef": ["tarayici"],
+       "kelime": "önbellek"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tip": "akis",
+   "baslik": "Sonra bağlantı kurulur",
+   "kutular": [
+    {
+     "id": "tarayici",
+     "etiket": "Tarayıcı"
+    },
+    {
+     "id": "sunucu",
+     "etiket": "Sunucu",
+     "alt": "example.com"
+    }
+   ],
+   "satirlar": [
+    {
+     "metin": "Sonra genellikle TCP bağlantısı kurulur.",
+     "eylemler": [
+      {
+       "tip": "mesaj",
+       "kimden": "tarayici",
+       "kime": "sunucu",
+       "etiket": "bağlanalım",
+       "kelime": "TCP"
+      },
+      {
+       "tip": "mesaj",
+       "kimden": "sunucu",
+       "kime": "tarayici",
+       "etiket": "tamam",
+       "kelime": "kurulur"
+      }
+     ]
+    },
+    {
+     "metin": "TCP, kaybolan veriyi yeniden gönderir.",
+     "eylemler": [
+      {
+       "tip": "mesaj",
+       "kimden": "sunucu",
+       "kime": "tarayici",
+       "etiket": "veri",
+       "kelime": "kaybolan"
+      },
+      {
+       "tip": "mesaj",
+       "kimden": "sunucu",
+       "kime": "tarayici",
+       "etiket": "veri (tekrar)",
+       "kelime": "yeniden"
+      }
+     ]
+    },
+    {
+     "metin": "TLS adlı güvenlik protokolü de veriyi şifreler.",
+     "eylemler": [
+      {
+       "tip": "mesaj",
+       "kimden": "tarayici",
+       "kime": "sunucu",
+       "etiket": "şifreleyelim",
+       "kelime": "TLS"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tip": "akis",
+   "baslik": "İstek ve cevap",
+   "kutular": [
+    {
+     "id": "tarayici",
+     "etiket": "Tarayıcı"
+    },
+    {
+     "id": "sunucu",
+     "etiket": "Sunucu"
+    }
+   ],
+   "satirlar": [
+    {
+     "metin": "Tarayıcı sayfayı web'in iletişim kuralı HTTP ile ister.",
+     "eylemler": [
+      {
+       "tip": "mesaj",
+       "kimden": "tarayici",
+       "kime": "sunucu",
+       "etiket": "GET /",
+       "kelime": "HTTP"
+      }
+     ]
+    },
+    {
+     "metin": "Sunucu durum koduyla HTML dosyasını döndürür.",
+     "eylemler": [
+      {
+       "tip": "mesaj",
+       "kimden": "sunucu",
+       "kime": "tarayici",
+       "etiket": "200 + HTML",
+       "kelime": "döndürür"
+      }
+     ]
+    },
+    {
+     "metin": "200 başarılı, 404 ise sayfa bulunamadı demek.",
+     "eylemler": [
+      {
+       "tip": "mesaj",
+       "kimden": "sunucu",
+       "kime": "tarayici",
+       "etiket": "200 OK",
+       "kelime": "200"
+      },
+      {
+       "tip": "mesaj",
+       "kimden": "sunucu",
+       "kime": "tarayici",
+       "etiket": "404",
+       "kelime": "404"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tip": "buyuk",
+   "baslik": "Ekrana çizim",
+   "metin": "HTML",
+   "not": "sayfanın iskeleti",
+   "satirlar": [
+    {
+     "metin": "Sayfanın iskeleti olan HTML'i ekrana çizmeye render denir.",
+     "eylemler": [
+      {
+       "tip": "degis",
+       "metin": "render",
+       "not": "sayfayı ekrana çizme",
+       "kelime": "render"
+      }
+     ]
+    },
+    {
+     "metin": "Resim ve stiller için yeni istekler gider.",
+     "eylemler": [
+      {
+       "tip": "degis",
+       "metin": "yeni istekler",
+       "not": "resim ve stil dosyaları",
+       "kelime": "istekler"
+      }
+     ]
+    },
+    {
+     "metin": "Her gidiş geliş zaman alır.",
+     "eylemler": [
+      {
+       "tip": "degis",
+       "metin": "gecikme",
+       "not": "mesafe arttıkça bekleme uzar",
+       "kelime": "zaman"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tip": "kapanis",
+   "soru": "Sayfayı en çok hangi adım yavaşlatır?",
+   "cagri": "Yorumlara yaz",
+   "satirlar": [
+    {
+     "metin": "Sence sayfayı en çok hangi adım yavaşlatır? Yorumlara yaz."
+    }
+   ]
+  }
+ ]
+}
