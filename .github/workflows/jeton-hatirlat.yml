@@ -1,0 +1,16 @@
+name: Jeton hatırlatması
+# CLAUDE_CODE_OAUTH_TOKEN 25 Aralık 2026'da alındı ve bir yıl geçerli. Her yıl 1 Aralık'ta hatırlatır.
+on:
+  schedule:
+    - cron: "23 6 1 12 *"
+permissions:
+  issues: write
+jobs:
+  hatirlat:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh issue create --title "Claude jetonunu yenile" --assignee "$GITHUB_REPOSITORY_OWNER" --body "@$GITHUB_REPOSITORY_OWNER metinleri yazan Claude jetonunun süresi aralık sonunda doluyor. Bilgisayarında \`claude setup-token\` çalıştır, çıkan değeri Settings > Secrets and variables > Actions altında \`CLAUDE_CODE_OAUTH_TOKEN\` olarak güncelle, sonra bu kaydı kapat."
